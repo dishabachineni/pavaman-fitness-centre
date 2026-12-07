@@ -18,7 +18,7 @@
                 <img src="images/logo.jpeg" alt="Pavaman Fitness Centre Shield Logo" class="nav-logo-img">
                 PAVAMAN <span>FITNESS</span>
             </a>
-            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">Menu</button>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
             <nav class="nav-menu" id="nav-menu">
                 <ul class="nav-list">
                     <li><a href="index.html" class="nav-link">Home</a></li>
@@ -37,7 +37,7 @@
             <div class="container">
                 <p class="hero-badge">Above State Bank of India &bull; Kalena Agrahara</p>
                 <h1>Visit or Contact Us</h1>
-                <p>Drop in for a free trial or message us directly on WhatsApp.</p>
+                <p>Drop in for a free trial or send us a quick WhatsApp inquiry.</p>
             </div>
         </section>
 
@@ -70,12 +70,12 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Syllabus-Compliant Inquiry Form -->
+                <!-- Right Column: WhatsApp Inquiry Form (Pick One or More Options) -->
                 <div class="contact-form-box">
-                    <h2>Send an Inquiry / Book a Trial</h2>
-                    <p>Fill out the details below and click Send Inquiry to open your email app, or tap WhatsApp for an instant reply.</p>
+                    <h2>Send an Inquiry via WhatsApp</h2>
+                    <p>Pick one or more options below and click Send Inquiry to open WhatsApp with your message pre-filled.</p>
 
-                    <form action="mailto:[TO REPLACE: owner-email@example.com]" method="post" id="inquiry-form" class="inquiry-form">
+                    <form id="inquiry-form" class="inquiry-form">
                         <div class="form-group">
                             <label for="full-name">Full Name *</label>
                             <input type="text" id="full-name" name="fullName" minlength="2" maxlength="60" required>
@@ -87,24 +87,19 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="user-email">Email Address (Optional)</label>
-                            <input type="email" id="user-email" name="userEmail" maxlength="80">
-                        </div>
-
-                        <div class="form-group">
-                            <p class="radio-heading">Primary Fitness Goal *</p>
-                            <div class="radio-options">
-                                <label class="radio-label">
-                                    <input type="radio" name="fitnessGoal" value="Weight Loss" required> Weight Loss
+                            <p class="radio-heading">What Are You Inquiring About? (Pick One or More) *</p>
+                            <div class="checkbox-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="fitnessGoal" value="Weight Loss &amp; Cardio"> Weight Loss &amp; Cardio
                                 </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="fitnessGoal" value="Strength &amp; Muscle"> Strength &amp; Muscle
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="fitnessGoal" value="Strength Training &amp; Muscle Gain"> Strength Training &amp; Muscle Gain
                                 </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="fitnessGoal" value="Zumba / Yoga / Stretching"> Zumba / Yoga / Stretching
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="fitnessGoal" value="Zumba, Yoga &amp; Weekend Stretching"> Zumba, Yoga &amp; Weekend Stretching
                                 </label>
-                                <label class="radio-label">
-                                    <input type="radio" name="fitnessGoal" value="Annual Offer (Rs 7999)"> Annual Offer (₹7,999/-)
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="fitnessGoal" value="Membership Fees &amp; Annual Offer (₹7,999/-)"> Membership Fees &amp; Annual Offer (₹7,999/-)
                                 </label>
                             </div>
                         </div>
@@ -116,7 +111,7 @@
 
                         <p id="form-feedback" class="form-feedback"></p>
 
-                        <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Send Inquiry</button>
+                        <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Send Inquiry on WhatsApp</button>
                     </form>
                 </div>
             </div>

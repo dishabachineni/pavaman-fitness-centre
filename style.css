@@ -1,17 +1,5 @@
 /* =========================================================
-   PAVAMAN FITNESS CENTRE - REFINED SOPHISTICATED STYLESHEET
-   Color Palette (Matched to Official Shield Logo & Rate Card):
-   - Matte Obsidian Black: #121212 (rgb(18, 18, 18))
-   - Deep Charcoal Surface: #1C1C1C (rgb(28, 28, 28))
-   - Subtle Dark Border: #2E2E2E
-   - Energetic Amber-Orange (Logo Primary): #F27D16 (rgb(242, 125, 22))
-   - Amber Hover: #D9690B
-   - Crimson Heartbeat Accent: #D9232E (rgb(217, 35, 46))
-   - WhatsApp Green CTA: #1E8E3E
-   - Crisp White Section: #FFFFFF
-   - Soft Off-White Section: #F7F7F8
-   - Body Text Charcoal: #1E1E1E
-   - Muted Slate Text: #555555
+   PAVAMAN FITNESS CENTRE - POLISHED MOBILE-FIRST STYLESHEET
    ========================================================= */
 
 * {
@@ -41,7 +29,6 @@ a {
     color: inherit;
 }
 
-/* Typography Hierarchy (Module 2.5) */
 h1 {
     font-family: "Oswald", Arial, sans-serif;
     font-size: 36px;
@@ -74,7 +61,6 @@ p {
     max-width: 60ch;
 }
 
-/* Container & Section Rhythm */
 .container {
     width: 90%;
     max-width: 1100px;
@@ -82,7 +68,7 @@ p {
 }
 
 .section {
-    padding: 44px 0;
+    padding: 46px 0;
 }
 
 .section-light {
@@ -106,7 +92,7 @@ p {
     margin-top: 28px;
 }
 
-/* Sticky Header & Mobile-Friendly Navigation (Module 4.14 & 5.2.1) */
+/* Sticky Header & Mobile Navigation */
 .site-header {
     position: sticky;
     top: 0;
@@ -114,7 +100,7 @@ p {
     background-color: #121212;
     color: #FFFFFF;
     border-bottom: 3px solid #F27D16;
-    box-shadow: 0 4px 14px rgb(0, 0, 0, 0.25);
+    box-shadow: 0 4px 14px rgb(0, 0, 0, 0.28);
 }
 
 .navbar {
@@ -152,12 +138,13 @@ p {
     background-color: #F27D16;
     color: #121212;
     border: none;
-    padding: 8px 14px;
+    padding: 10px 16px;
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     border-radius: 6px;
     cursor: pointer;
+    min-height: 40px;
 }
 
 .menu-toggle:hover {
@@ -170,11 +157,13 @@ p {
     width: 100%;
     margin-top: 12px;
     padding-top: 10px;
+    padding-bottom: 6px;
     border-top: 1px solid #2E2E2E;
 }
 
 .nav-menu.open {
-    display: block;
+    display: flex;
+    flex-direction: column;
 }
 
 .nav-list {
@@ -182,15 +171,17 @@ p {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    width: 100%;
 }
 
 .nav-link {
     display: block;
-    padding: 10px 14px;
-    color: #EAEAEA;
+    padding: 12px 14px;
+    color: #F2F2F2;
     font-size: 15px;
     font-weight: 500;
     border-radius: 6px;
+    background-color: #1C1C1C;
 }
 
 .nav-link:hover,
@@ -200,7 +191,7 @@ p {
     font-weight: 700;
 }
 
-/* Asymmetric Split Hero Section */
+/* Split Hero Section */
 .hero-section {
     background-color: #121212;
     color: #FFFFFF;
@@ -273,7 +264,7 @@ p {
     color: #CCCCCC;
 }
 
-/* Athletic Scoreboard Strip */
+/* Scoreboard Strip */
 .scoreboard-strip {
     background-color: #1C1C1C;
     color: #FFFFFF;
@@ -291,9 +282,10 @@ p {
 
 .score-item {
     background-color: #121212;
-    padding: 14px 10px;
+    padding: 16px 10px;
     border-radius: 8px;
-    border: 1px solid #2A2A2A;
+    border: 1px solid #2E2E2E;
+    border-bottom: 3px solid #F27D16;
 }
 
 .score-number {
@@ -312,7 +304,7 @@ p {
     color: #CCCCCC;
 }
 
-/* Sub-Page Banner */
+/* Page Banner */
 .page-banner {
     background-color: #121212;
     color: #FFFFFF;
@@ -329,7 +321,7 @@ p {
     margin-bottom: 0;
 }
 
-/* Mobile-First Buttons & CTAs (Module 2.6) */
+/* Buttons & CTAs */
 .cta-group {
     display: flex;
     flex-direction: column;
@@ -408,7 +400,7 @@ p {
     width: 100%;
 }
 
-/* Responsive CSS Grid Layouts (Module 5.2.2) */
+/* Grid Layouts */
 .grid-two,
 .grid-three,
 .split-layout,
@@ -420,7 +412,7 @@ p {
     gap: 20px;
 }
 
-/* Elevated Cards */
+/* Cards */
 .card {
     background-color: #FFFFFF;
     padding: 22px;
@@ -487,7 +479,7 @@ p {
     margin-bottom: 0;
 }
 
-/* Interactive Program Filter (programs.html) */
+/* Program Filter */
 .filter-bar {
     display: flex;
     flex-direction: column;
@@ -529,7 +521,7 @@ p {
     display: none;
 }
 
-/* Interactive Fee Calculator & Rate Card Table (programs.html) */
+/* Membership Fee Calculator & Rate Card Table */
 .calculator-box {
     background-color: #121212;
     color: #FFFFFF;
@@ -636,7 +628,7 @@ p {
     font-weight: 500;
 }
 
-/* About Page Media */
+/* About Media */
 .rounded-img {
     border-radius: 10px;
     width: 100%;
@@ -645,7 +637,7 @@ p {
     background-color: #E5E5E5;
 }
 
-/* Gallery Page */
+/* Gallery */
 .gallery-spotlight {
     background-color: #121212;
     color: #FFFFFF;
@@ -730,7 +722,7 @@ p {
     border-color: #F27D16;
 }
 
-/* Contact Page & Form (Module 3.13-3.16) */
+/* Contact Page & Form */
 .contact-buttons {
     display: flex;
     flex-direction: column;
@@ -786,15 +778,26 @@ p {
     background-color: #FFFFFF;
 }
 
-.radio-options {
+.checkbox-options {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
-.radio-label {
-    font-weight: 400;
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCDCDC;
+    border-radius: 6px;
+    font-weight: 500;
     cursor: pointer;
+}
+
+.checkbox-label:hover {
+    border-color: #F27D16;
 }
 
 .form-feedback {
@@ -886,9 +889,7 @@ p {
     margin: 0;
 }
 
-/* =========================================================
-   TABLET & DESKTOP ENHANCEMENTS (Mobile-First: 768px+)
-   ========================================================= */
+/* Tablet & Desktop Enhancements (768px+) */
 @media (min-width: 768px) {
     h1 {
         font-size: 46px;
@@ -920,7 +921,12 @@ p {
         width: auto;
         margin-top: 0;
         padding-top: 0;
+        padding-bottom: 0;
         border-top: none;
+    }
+
+    .nav-menu.open {
+        display: block;
     }
 
     .nav-list {
@@ -930,6 +936,7 @@ p {
 
     .nav-link {
         padding: 8px 14px;
+        background-color: transparent;
     }
 
     .hero-section {

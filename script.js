@@ -1,4 +1,4 @@
-// Pavaman Fitness Centre - Interactive Menu, Program Filter, Fee Calculator, Gallery & Form Validation
+// Pavaman Fitness Centre - Mobile Menu, Program Filter, Fee Calculator, Gallery & WhatsApp Form
 
 document.addEventListener("DOMContentLoaded", function () {
     // 1. Mobile Navigation Menu Toggle
@@ -7,7 +7,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (menuToggle && navMenu) {
         menuToggle.addEventListener("click", function () {
-            navMenu.classList.toggle("open");
+            const isNowOpen = navMenu.classList.toggle("open");
+            if (isNowOpen) {
+                menuToggle.textContent = "Close";
+                menuToggle.setAttribute("aria-expanded", "true");
+            } else {
+                menuToggle.textContent = "Menu";
+                menuToggle.setAttribute("aria-expanded", "false");
+            }
         });
     }
 
@@ -18,7 +25,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (filterButtons.length > 0 && programCards.length > 0) {
         for (let i = 0; i < filterButtons.length; i++) {
             filterButtons[i].addEventListener("click", function () {
-                // Update active button state
                 for (let j = 0; j < filterButtons.length; j++) {
                     filterButtons[j].classList.remove("active-filter");
                 }
@@ -26,7 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const chosenCategory = this.getAttribute("data-filter");
 
-                // Show or hide program cards based on category
                 for (let k = 0; k < programCards.length; k++) {
                     const cardCategory = programCards[k].getAttribute("data-category");
                     if (chosenCategory === "all" || cardCategory === chosenCategory) {
@@ -125,18 +130,28 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // 5. Contact Form Validation (contact.html)
-    const submitBtn = document.getElementById("submit-btn");
+    // 5. Inquiry Form Validation & WhatsApp Redirect to Pavaman Fitness Centre
+    const inquiryForm = document.getElementById("inquiry-form");
     const nameInput = document.getElementById("full-name");
     const phoneInput = document.getElementById("phone-number");
     const messageInput = document.getElementById("user-message");
+    const goalCheckboxes = document.querySelectorAll('input[name="fitnessGoal"]');
     const feedbackText = document.getElementById("form-feedback");
 
-    if (submitBtn && nameInput && phoneInput && messageInput && feedbackText) {
-        submitBtn.addEventListener("click", function () {
+    if (inquiryForm && nameInput && phoneInput && messageInput && feedbackText) {
+        inquiryForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
             const cleanName = nameInput.value.trim();
             const cleanPhone = phoneInput.value.trim();
             const cleanMessage = messageInput.value.trim();
+
+            const selectedGoals = [];
+            for (let i = 0; i < goalCheckboxes.length; i++) {
+                if (goalCheckboxes[i].checked) {
+                    selectedGoals.push(goalCheckboxes[i].value);
+                }
+            }
 
             if (cleanName.length < 2) {
                 feedbackText.classList.remove("valid-msg");
@@ -150,15 +165,30 @@ document.addEventListener("DOMContentLoaded", function () {
                 return false;
             }
 
+            if (selectedGoals.length === 0) {
+                feedbackText.classList.remove("valid-msg");
+                feedbackText.textContent = "Please select at least one inquiry option.";
+                return false;
+            }
+
             if (cleanMessage.length < 5) {
                 feedbackText.classList.remove("valid-msg");
                 feedbackText.textContent = "Please enter a short message or preferred workout timing.";
                 return false;
             }
 
+            const whatsappText =
+                "Hi Pavaman Fitness Centre, my name is " + cleanName +
+                " (Phone: " + cleanPhone + "). " +
+                "I am inquiring about: " + selectedGoals.join(", ") + ". " +
+                "Timing/Note: " + cleanMessage;
+
+            const whatsappUrl = "https://wa.me/919980307090?text=" + encodeURIComponent(whatsappText);
+
             feedbackText.classList.add("valid-msg");
-            feedbackText.textContent = "Thank you, " + cleanName + "! Your inquiry details are ready.";
-            return true;
+            feedbackText.textContent = "Opening WhatsApp to Pavaman Fitness Centre with your inquiry...";
+            window.open(whatsappUrl, "_blank");
+            return false;
         });
     }
 });
