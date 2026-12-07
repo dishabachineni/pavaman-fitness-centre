@@ -136,6 +136,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const phoneInput = document.getElementById("phone-number");
     const messageInput = document.getElementById("user-message");
     const goalCheckboxes = document.querySelectorAll('input[name="fitnessGoal"]');
+    const annualCheckbox = document.querySelector('input[name="annualOffer"]');
     const feedbackText = document.getElementById("form-feedback");
 
     if (inquiryForm && nameInput && phoneInput && messageInput && feedbackText) {
@@ -145,13 +146,16 @@ document.addEventListener("DOMContentLoaded", function () {
             const cleanName = nameInput.value.trim();
             const cleanPhone = phoneInput.value.trim();
             const cleanMessage = messageInput.value.trim();
+            const digitsOnly = cleanPhone.replace(/\D/g, "");
 
-            const selectedGoals = [];
+            const selectedTopics = [];
             for (let i = 0; i < goalCheckboxes.length; i++) {
                 if (goalCheckboxes[i].checked) {
-                    selectedGoals.push(goalCheckboxes[i].value);
+                    selectedTopics.push(goalCheckboxes[i].value);
                 }
             }
+
+            const wantsAnnualOffer = annualCheckbox && annualCheckbox.checked;
 
             if (cleanName.length < 2) {
                 feedbackText.classList.remove("valid-msg");
@@ -159,29 +163,34 @@ document.addEventListener("DOMContentLoaded", function () {
                 return false;
             }
 
-            if (cleanPhone.length < 10) {
+            if (digitsOnly.length < 10) {
                 feedbackText.classList.remove("valid-msg");
-                feedbackText.textContent = "Please enter a valid 10-digit phone or WhatsApp number.";
+                feedbackText.textContent = "Please enter a valid phone/WhatsApp number starting with +91.";
                 return false;
             }
 
-            if (selectedGoals.length === 0) {
+            if (selectedTopics.length === 0 && !wantsAnnualOffer) {
                 feedbackText.classList.remove("valid-msg");
-                feedbackText.textContent = "Please select at least one inquiry option.";
+                feedbackText.textContent = "Please select at least one training/plan option or the Annual Offer option.";
                 return false;
             }
 
             if (cleanMessage.length < 5) {
                 feedbackText.classList.remove("valid-msg");
-                feedbackText.textContent = "Please enter a short message or preferred workout timing.";
+                feedbackText.textContent = "Please enter your preferred timing (IST) or question.";
                 return false;
             }
 
+            const formattedPhone = cleanPhone.indexOf("+91") === 0 ? cleanPhone : "+91 " + digitsOnly;
+            const topicsSummary = selectedTopics.length > 0 ? selectedTopics.join(", ") : "None selected";
+            const annualSummary = wantsAnnualOffer ? "Yes — interested in Annual Offer (12 + 1 Months Free — ₹7,999/-)" : "No";
+
             const whatsappText =
                 "Hi Pavaman Fitness Centre, my name is " + cleanName +
-                " (Phone: " + cleanPhone + "). " +
-                "I am inquiring about: " + selectedGoals.join(", ") + ". " +
-                "Timing/Note: " + cleanMessage;
+                " (Phone/WhatsApp: " + formattedPhone + "). " +
+                "Selected options: " + topicsSummary + ". " +
+                "Separate Annual Offer inquiry: " + annualSummary + ". " +
+                "Preferred Timing (IST) / Note: " + cleanMessage;
 
             const whatsappUrl = "https://wa.me/919980307090?text=" + encodeURIComponent(whatsappText);
 
